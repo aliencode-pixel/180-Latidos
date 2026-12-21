@@ -1,40 +1,91 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./HistorialCanciones.css";
 
+// 🎵 Importación de las listas de canciones
+import { TRACKS as TRACKS_VOL1 } from "../data/tracks";
+import { TRACKS2 as TRACKS_VOL2 } from "../data/tracks2";
+
 const LIMITE_VOLUMEN_1 = 180;
 
-export default function HistorialCanciones({ onVolver }) {
+export default function HistorialCanciones({ onVolver, diaActual = 181 }) {
   const [historial, setHistorial] = useState([]);
-  const [pestañaActiva, setPestañaActiva] = useState("vol1");
+  
+  // Abre automáticamente la pestaña del Volumen II si ya sobrepasó el día 180
+  const [pestañaActiva, setPestañaActiva] = useState(() =>
+    diaActual > LIMITE_VOLUMEN_1 ? "vol2" : "vol1"
+  );
 
   useEffect(() => {
     const data = JSON.parse(localStorage.getItem("historial") || "[]");
     setHistorial(data);
   }, []);
 
-  // Solo canciones (portada, título, artista, enlace) — nunca los textos de latidos.
-  // `historial` se guarda en Paso6.jsx como [nuevoLatido, ...anteriores], es decir
-  // el MÁS RECIENTE primero. Si la entrada trae `dia` (guardado desde esta versión
-  // de Paso6.jsx) se usa tal cual para ubicarla en Vol. I / Vol. II con precisión.
-  // Para entradas antiguas sin `dia`, se reconstruye su posición cronológica
-  // invirtiendo el índice (ya que el array está en orden descendente).
   const { volumen1, volumen2 } = useMemo(() => {
-    const total = historial.length;
-    const conDia = historial
-      .map((item, indice) => ({
-        ...item,
-        __dia:
-          typeof item.dia === "number" && item.dia > 0
-            ? item.dia
-            : total - indice
-      }))
-      .filter((item) => item.cancion && (item.cancion.nombre || item.cancion.titulo));
+    // -------------------------------------------------------------
+    // 📁 VOLUMEN I: Lista de 180 canciones de tracks.js + localStorage
+    // -------------------------------------------------------------
+    const historialVol1Map = new Map();
+    historial.forEach((item, indice) => {
+      const diaCalculado =
+        typeof item.dia === "number" && item.dia > 0
+          ? item.dia
+          : historial.length - indice;
+
+      if (diaCalculado <= LIMITE_VOLUMEN_1 && item.cancion) {
+        historialVol1Map.set(diaCalculado, item.cancion);
+      }
+    });
+
+    const listaVol1 = (TRACKS_VOL1 || []).map((track, idx) => {
+      const dia = idx + 1;
+      const cancionGuardada = historialVol1Map.get(dia);
+
+      return {
+        __dia: dia,
+        cancion: cancionGuardada || track
+      };
+    });
+
+    // -------------------------------------------------------------
+    // 📁 VOLUMEN II: Canciones de tracks2.js + localStorage (Desbloqueo día a día)
+    // -------------------------------------------------------------
+    const diaEnVol2 = Math.max(0, diaActual - LIMITE_VOLUMEN_1);
+
+    // 1. Mapear latidos/canciones guardadas en localStorage para el Vol 2
+    const historialVol2Map = new Map();
+    historial.forEach((item, indice) => {
+      const diaCalculado =
+        typeof item.dia === "number" && item.dia > 0
+          ? item.dia
+          : historial.length - indice;
+
+      if (diaCalculado > LIMITE_VOLUMEN_1 && item.cancion) {
+        const diaRelativoVol2 = diaCalculado - LIMITE_VOLUMEN_1;
+        historialVol2Map.set(diaRelativoVol2, item.cancion);
+      }
+    });
+
+    // 2. Filtrar tracks2.js según los días transcurridos y fusionar con localStorage
+    const listaVol2 = (TRACKS_VOL2 || [])
+      .filter((track, idx) => {
+        const diaTrack = track.dia || track.id || idx + 1;
+        return diaTrack <= diaEnVol2;
+      })
+      .map((track, idx) => {
+        const diaTrack = track.dia || track.id || idx + 1;
+        const cancionGuardada = historialVol2Map.get(diaTrack);
+
+        return {
+          __dia: LIMITE_VOLUMEN_1 + diaTrack,
+          cancion: cancionGuardada || track
+        };
+      });
 
     return {
-      volumen1: conDia.filter((item) => item.__dia <= LIMITE_VOLUMEN_1),
-      volumen2: conDia.filter((item) => item.__dia > LIMITE_VOLUMEN_1)
+      volumen1: listaVol1,
+      volumen2: listaVol2
     };
-  }, [historial]);
+  }, [historial, diaActual]);
 
   const listaActiva = pestañaActiva === "vol1" ? volumen1 : volumen2;
 
@@ -60,36 +111,38 @@ export default function HistorialCanciones({ onVolver }) {
           </button>
         </div>
 
-        {/* LISTA */}
+        {/* LISTA DE CANCIONES */}
         <div className="hc-lista">
           {listaActiva.length === 0 && (
             <p className="hc-vacio">
               {pestañaActiva === "vol1"
                 ? "Aún no hay canciones registradas en el Volumen I."
-                : "Todavía no hay canciones nuevas en el Volumen II."}
+                : "El Archivo II se irá revelando día a día en el Volumen II."}
             </p>
           )}
 
           {listaActiva.map((item, index) => {
-            const cancion = item.cancion;
-            const titulo = cancion.nombre || cancion.titulo;
+            const cancion = item.cancion || {};
+            const titulo = cancion.nombre || cancion.titulo || "Canción sin título";
+            const artista = cancion.artista || "Artista desconocido";
+            const portada = cancion.portada || cancion.cover || cancion.imagen;
+
             return (
-              <div key={index} className="hc-card">
+              <div key={item.__dia || index} className="hc-card">
                 <div
                   className="hc-portada"
                   style={{
-                    backgroundImage: cancion.portada
-                      ? `url(${cancion.portada})`
-                      : "none"
+                    backgroundImage: portada ? `url(${portada})` : "none"
                   }}
                 >
-                  {!cancion.portada && (
+                  {!portada && (
                     <span className="material-symbols-outlined">music_note</span>
                   )}
                 </div>
                 <div className="hc-info">
+                  <span className="hc-dia-tag">Día {item.__dia}</span>
                   <p className="hc-cancion-titulo">{titulo}</p>
-                  <p className="hc-cancion-artista">{cancion.artista}</p>
+                  <p className="hc-cancion-artista">{artista}</p>
                 </div>
                 {cancion.link && (
                   <a
@@ -97,6 +150,7 @@ export default function HistorialCanciones({ onVolver }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hc-abrir-link"
+                    aria-label="Abrir canción"
                   >
                     <span className="material-symbols-outlined">open_in_new</span>
                   </a>

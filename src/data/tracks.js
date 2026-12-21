@@ -781,7 +781,7 @@ export const TRACKS = [
   vibe: "dark"
 },
 {
-  nombre: "Feel for You",
+  nombre: "Fell for You",
   artista: "Green Day",
   portada: "https://i.scdn.co/image/ab67616d0000b2739361c4bb488ef8b0983ed497",
   link: "https://open.spotify.com/intl-es/track/0Nv1Mk5Np7XDcoHxqxKaLy?si=61919ca24fb548c5",
@@ -1026,9 +1026,9 @@ export const TRACKS = [
   vibe: "soft"
 },
 {
-  nombre: "Stupid in Love",
+  nombre: "STUPID IN LOVE",
   artista: "MAX",
-  portada: "https://open.spotify.com/intl-es/track/60JZB9waHUPWJTGbYO6kDB?si=5f5c69269cc84a3f",
+  portada: "https://i.scdn.co/image/ab67616d0000aa54cb4a99ebf9b04db2cba33ff3",
   link: "https://open.spotify.com/intl-es/track/60JZB9waHUPWJTGbYO6kDB?si=5f5c69269cc84a3f",
   vibe: "soft"
 },
@@ -1244,24 +1244,10 @@ export const TRACKS = [
   vibe: "soft"
 },
 {
-  nombre: "I.L.Y",
-  artista: "The Rose",
-  portada: "https://i.scdn.co/image/ab67616d0000b273912d15ce91fb9ea3b268fce0",
-  link: "https://open.spotify.com/intl-es/track/7H5v1caDKSCL8GxsXlzryU?si=209b0ff94abe47c3",
-  vibe: "soft"
-},
-{
-  nombre: "Until I Found You",
+  nombre: "Hey Girl",
   artista: "Stephen Sanchez",
-  portada: "https://open.spotify.com/intl-es/track/0T5iIrXA4p5GsubkhuBIKV?si=0b09525a0e3e4754",
-  link: "https://open.spotify.com/intl-es/track/0T5iIrXA4p5GsubkhuBIKV?si=0b09525a0e3e4754",
-  vibe: "soft"
-},
-{
-  nombre: "No",
-  artista: "LANY",
-  portada: "https://i.scdn.co/image/ab67616d0000b2738d013d6d163279f56f54c7b5",
-  link: "https://open.spotify.com/intl-es/track/1MKib55mu3Ueu5oFiwDsvr?si=b8a37dbd970d4b0f",
+  portada: "https://i.scdn.co/image/ab67616d0000b2739522042f86d0bb0d4e9e3783",
+  link: "https://open.spotify.com/intl-es/track/4rypm0OAHbU1IXLA8atiGE?si=1161419c2f194efa",
   vibe: "soft"
 },
 {
@@ -1271,48 +1257,6 @@ export const TRACKS = [
   link: "https://open.spotify.com/intl-es/track/2NZEJxIUnsP18o2aNzeuZW?si=83fa34ebd6c94ba2",
   vibe: "soft"
 },
-{
-  nombre: "For Always",
-  artista: "Ed Sheeran",
-  portada: "https://i.scdn.co/image/ab67616d0000b273b07c28bb3192bdfb585fb438",
-  link: "https://open.spotify.com/intl-es/track/2MBD2rikcUyn5ezfOTwWI4?si=4e1a7b6efc3a4444",
-  vibe: "soft"
-},
-{
-  nombre: "Because of You",
-  artista: "Stephen Sanchez",
-  portada: "https://i.scdn.co/image/ab67616d0000b2739522042f86d0bb0d4e9e3783",
-  link: "https://open.spotify.com/intl-es/track/6nmukSDAmw3XtbGKGD8056?si=7eeebb9ce9284657",
-  vibe: "soft"
-},
-{
-  nombre: "Something",
-  artista: "The Beatles",
-  portada: "https://i.scdn.co/image/ab67616d0000b273dc30583ba717007b00cceb25",
-  link: "https://open.spotify.com/intl-es/track/0pNeVovbiZHkulpGeOx1Gj?si=755df5dc9a2f4169",
-  vibe: "soft"
-},
-{
-  nombre: "Wonderwall",
-  artista: "Oasis",
-  portada: "https://open.spotify.com/intl-es/track/2Wq3OXsTGseUEaVWTz7xvn?si=223ba43317b04938",
-  link: "https://open.spotify.com/intl-es/track/2Wq3OXsTGseUEaVWTz7xvn?si=223ba43317b04938",
-  vibe: "dark"
-},
-{
-  nombre: "Making Love Out of Nothing at All",
-  artista: "Air Supply",
-  portada: "https://i.scdn.co/image/ab67616d0000b2733a9106f940fb04bc98a2b95e",
-  link: "https://open.spotify.com/intl-es/track/01MXkFA8sL7at6txavDErt?si=186695da20f64af2",
-  vibe: "soft"
-},
-{
-  nombre: "I'm in love with you",
-  artista: "The 1975",
-  portada: "https://open.spotify.com/intl-es/track/0Scic4FpsSQ2c6kAY4YhPj?si=f5657b7f82e14d29",
-  link: "https://open.spotify.com/intl-es/track/0Scic4FpsSQ2c6kAY4YhPj?si=f5657b7f82e14d29",
-  vibe: "soft"
-}
 ]
 
 

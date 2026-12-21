@@ -3,19 +3,19 @@ import "./FeatureTourVol2.css";
 
 /* ============================================================
    FEATURE TOUR — Novedades de "180 latidos: Vol. II"
-   Spotlight de 3 pasos, guardado en localStorage para que
-   solo aparezca en la primera experiencia.
+   Spotlight de 3 pasos con auto-scroll, navegación por teclado
+   y guardado en localStorage.
 ============================================================ */
 
 const PASOS_TOUR = [
   {
-    // "Zombie Constructor": el widget de progreso semanal (PuzzleSemanas)
+    // Widget de progreso semanal (PuzzleSemanas)
     selectores: ['[data-tour="zombie-constructor"]'],
     titulo: "El viaje sigue",
     texto: "Ahora mediremos nuestro progreso semanal."
   },
   {
-    // Botón de acción dentro del propio widget, si existe uno específico
+    // Botón de acción dentro del widget
     selectores: [
       '[data-tour="puzzle-boton"]',
       '[data-tour="zombie-constructor"] button',
@@ -32,14 +32,13 @@ const PASOS_TOUR = [
 ];
 
 const ESPERA_MAX_MS = 3000;
-const INTERVALO_POLL_MS = 250;
+const INTERVALO_POLL_MS = 200;
 
 export default function FeatureTourVol2({ activo, onFinalizar }) {
   const [pasoActual, setPasoActual] = useState(0);
   const [rect, setRect] = useState(null);
 
   // Ref para no depender de la identidad del callback del padre
-  // (evita reiniciar el tour en cada re-render de App.jsx)
   const onFinalizarRef = useRef(onFinalizar);
   useEffect(() => {
     onFinalizarRef.current = onFinalizar;
@@ -47,25 +46,40 @@ export default function FeatureTourVol2({ activo, onFinalizar }) {
 
   const finalizarTour = useCallback(() => {
     localStorage.setItem("vol2_tour_completado", "true");
-    onFinalizarRef.current && onFinalizarRef.current();
+    if (onFinalizarRef.current) {
+      onFinalizarRef.current();
+    }
   }, []);
 
   const irASiguiente = useCallback(() => {
-    setPasoActual((p) => {
-      if (p + 1 >= PASOS_TOUR.length) {
-        finalizarTour();
-        return p;
-      }
-      return p + 1;
-    });
-  }, [finalizarTour]);
+    if (pasoActual + 1 >= PASOS_TOUR.length) {
+      finalizarTour();
+    } else {
+      setPasoActual((prev) => prev + 1);
+    }
+  }, [pasoActual, finalizarTour]);
 
   useEffect(() => {
     if (activo) setPasoActual(0);
   }, [activo]);
 
-  // Localiza el elemento del paso actual (con reintentos por si el
-  // componente destino todavía no está montado) y mide su posición.
+  // Atajos de teclado (Escape para salir, Enter/Flecha Derecha para avanzar)
+  useEffect(() => {
+    if (!activo) return;
+
+    const manejarTeclado = (e) => {
+      if (e.key === "Escape") {
+        finalizarTour();
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        irASiguiente();
+      }
+    };
+
+    window.addEventListener("keydown", manejarTeclado);
+    return () => window.removeEventListener("keydown", manejarTeclado);
+  }, [activo, irASiguiente, finalizarTour]);
+
+  // Localiza el elemento del paso actual y mide su posición
   useEffect(() => {
     if (!activo) return;
 
@@ -81,13 +95,18 @@ export default function FeatureTourVol2({ activo, onFinalizar }) {
     const localizar = () => {
       const el = buscarElemento();
       if (el) {
-        if (!cancelado) setRect(el.getBoundingClientRect());
+        // Hace scroll suave si el elemento está fuera de vista
+        el.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+
+        if (!cancelado) {
+          setRect(el.getBoundingClientRect());
+        }
         clearInterval(intervalo);
       } else {
         esperaAcumulada += INTERVALO_POLL_MS;
         if (esperaAcumulada >= ESPERA_MAX_MS) {
           clearInterval(intervalo);
-          if (!cancelado) irASiguiente(); // no apareció: se salta este paso
+          if (!cancelado) irASiguiente(); // Si no aparece, pasa al siguiente
         }
       }
     };
@@ -100,6 +119,7 @@ export default function FeatureTourVol2({ activo, onFinalizar }) {
       const el = buscarElemento();
       if (el && !cancelado) setRect(el.getBoundingClientRect());
     };
+
     window.addEventListener("resize", recalcular);
     window.addEventListener("scroll", recalcular, true);
 
@@ -124,34 +144,42 @@ export default function FeatureTourVol2({ activo, onFinalizar }) {
 
   const anchoTooltip = 280;
   const espacioAbajo = window.innerHeight - (cutout.top + cutout.height);
-  const tooltipArriba = espacioAbajo < 170 && cutout.top > 170;
+  const tooltipArriba = espacioAbajo < 180 && cutout.top > 180;
 
   const leftTooltip = Math.min(
     Math.max(16, cutout.left + cutout.width / 2 - anchoTooltip / 2),
     window.innerWidth - anchoTooltip - 16
   );
 
+  const topTooltip = tooltipArriba
+    ? Math.max(16, cutout.top - 14)
+    : Math.min(window.innerHeight - 180, cutout.top + cutout.height + 14);
+
   return (
     <div className="ft-overlay">
+      {/* Marco/Spotlight focalizado */}
       <div
         className="ft-spotlight"
         style={{
+          position: "fixed",
           top: `${cutout.top}px`,
           left: `${cutout.left}px`,
           width: `${cutout.width}px`,
-          height: `${cutout.height}px`
+          height: `${cutout.height}px`,
+          pointerEvents: "none"
         }}
       />
 
+      {/* Tooltip de explicación */}
       <div
         className="ft-tooltip"
         style={{
-          top: tooltipArriba
-            ? `${Math.max(16, cutout.top - 14)}px`
-            : `${cutout.top + cutout.height + 14}px`,
+          position: "fixed",
+          top: `${topTooltip}px`,
           left: `${leftTooltip}px`,
           width: `${anchoTooltip}px`,
-          transform: tooltipArriba ? "translateY(-100%)" : "none"
+          transform: tooltipArriba ? "translateY(-100%)" : "none",
+          zIndex: 10001
         }}
       >
         <p className="ft-progreso">

@@ -1,6 +1,6 @@
-import React, { useMemo } from "react"; // 1. Importamos useMemo
+import React, { useMemo } from "react";
 
-export default function Paso5_5({ cancion, onContinuar }) {
+export default function Paso5_5({ cancion, onNext, onContinuar }) {
   if (!cancion) return null;
 
   const { nombre, artista, portada, link, vibe } = cancion;
@@ -24,16 +24,23 @@ export default function Paso5_5({ cancion, onContinuar }) {
     "tema-violet-pulse"
   ];
 
-  // 2. Usamos useMemo para que el tema sea estable y no cambie en cada render
   const tema = useMemo(() => {
     if (vibe === "soft") return softThemes[Math.floor(Math.random() * softThemes.length)];
     if (vibe === "pop") return popThemes[Math.floor(Math.random() * popThemes.length)];
     if (vibe === "dark") return darkThemes[Math.floor(Math.random() * darkThemes.length)];
     return "tema-pastel-bloom";
-  }, [vibe]); // Solo se vuelve a calcular si la 'vibe' de la canción cambia
+  }, [vibe]);
+
+  // Maneja tanto onNext (usado en App.jsx) como onContinuar por compatibilidad
+  const handleContinuar = () => {
+    if (onNext) {
+      onNext();
+    } else if (onContinuar) {
+      onContinuar(cancion);
+    }
+  };
 
   return (
-    // 3. Aplicamos el tema en el contenedor principal
     <div className={`paso-cancion ${tema}`}>
       <div className="tarjeta-cancion anim-entrada">
 
@@ -59,7 +66,7 @@ export default function Paso5_5({ cancion, onContinuar }) {
 
         <button
           className="btn-continuar"
-          onClick={() => onContinuar(cancion)}
+          onClick={handleContinuar}
         >
           Continuar
         </button>

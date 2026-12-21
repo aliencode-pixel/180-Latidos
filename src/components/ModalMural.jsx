@@ -6,18 +6,42 @@ export default function ModalMural({ isOpen, onClose, coleccionImagenes = [], on
 
   if (!isOpen) return null;
 
+  // 🚀 Función para cerrar el modal completo y limpiar la vista previa
+  const handleCerrarTodo = (e) => {
+    if (e) e.stopPropagation();
+    setImagenSeleccionada(null);
+    if (onClose) onClose();
+  };
+
   return (
-    <div className="mural-overlay" onClick={onClose}>
-      <div className="mural-modal" onClick={(e) => e.stopPropagation()}>
-        {/* Botón de Cierre */}
-        <button className="mural-btn-cerrar" onClick={onClose}>
+    <div className="mural-overlay" onClick={handleCerrarTodo}>
+      <div 
+        className="mural-modal" 
+        onClick={(e) => e.stopPropagation()}
+        style={{ position: "relative" }}
+      >
+        {/* 🎯 Botón de Cierre Principal (Garantizado en capa superior) */}
+        <button 
+          type="button" 
+          className="mural-btn-cerrar" 
+          onClick={handleCerrarTodo}
+          aria-label="Cerrar mural"
+          style={{
+            position: "absolute",
+            top: "16px",
+            right: "16px",
+            zIndex: 100,
+            cursor: "pointer",
+            pointerEvents: "auto"
+          }}
+        >
           ✕
         </button>
 
         <div className="mural-header">
           <h2 className="mural-titulo">🏛️ Mural de Recuerdos</h2>
           <p className="mural-subtitulo">
-            Colección de piezas unlocked y secretos por revelar
+            Colección de piezas desbloqueadas y secretos por revelar
           </p>
         </div>
 
@@ -25,7 +49,7 @@ export default function ModalMural({ isOpen, onClose, coleccionImagenes = [], on
         <div className="mural-grid">
           {coleccionImagenes.map((item, index) => {
             const esDesbloqueada = item.desbloqueada;
-            const esEspecial = item.tipo && item.tipo !== "semana";
+            const esEspecial = item.tipo && item.tipo !== "pieza" && item.tipo !== "normal";
 
             const handleClick = () => {
               if (!esDesbloqueada) return;
@@ -36,10 +60,14 @@ export default function ModalMural({ isOpen, onClose, coleccionImagenes = [], on
               }
             };
 
+            const numPieza = item.pieza || item.numero || item.semana || index + 1;
+
             return (
               <div
                 key={index}
-                className={`mural-card ${esDesbloqueada ? "desbloqueada" : "bloqueada"} ${esEspecial ? "mural-card-especial" : ""}`}
+                className={`mural-card ${esDesbloqueada ? "desbloqueada" : "bloqueada"} ${
+                  esEspecial ? "mural-card-especial" : ""
+                }`}
                 onClick={handleClick}
               >
                 {esEspecial ? (
@@ -65,11 +93,13 @@ export default function ModalMural({ isOpen, onClose, coleccionImagenes = [], on
                 {!esDesbloqueada ? (
                   <div className="mural-candado-box">
                     <span className="mural-candado-icono">🔒</span>
-                    <span className="mural-semana-tag">Semana {item.semana}</span>
+                    <span className="mural-pieza-tag">Pieza {numPieza}</span>
                   </div>
                 ) : (
                   <div className="mural-card-info">
-                    <span className="mural-card-titulo">{item.titulo || `Pieza #${item.semana}`}</span>
+                    <span className="mural-card-titulo">
+                      {item.titulo || `Pieza #${numPieza}`}
+                    </span>
                   </div>
                 )}
               </div>
@@ -82,14 +112,16 @@ export default function ModalMural({ isOpen, onClose, coleccionImagenes = [], on
           <div className="mural-preview-overlay" onClick={() => setImagenSeleccionada(null)}>
             <div className="mural-preview-content" onClick={(e) => e.stopPropagation()}>
               <button 
+                type="button"
                 className="mural-btn-cerrar-preview" 
                 onClick={() => setImagenSeleccionada(null)}
+                aria-label="Cerrar vista previa"
               >
                 ✕
               </button>
               <img src={imagenSeleccionada.url} alt={imagenSeleccionada.titulo} />
               <h4>{imagenSeleccionada.titulo}</h4>
-              <p>{imagenSeleccionada.descripcion}</p>
+              {imagenSeleccionada.descripcion && <p>{imagenSeleccionada.descripcion}</p>}
             </div>
           </div>
         )}

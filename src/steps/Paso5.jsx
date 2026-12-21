@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { TRACKS } from "../data/tracks";
 
 const IMAGES = [
   { src: "/assets/slot-heart.png", alt: "corazón" },
@@ -7,7 +6,7 @@ const IMAGES = [
   { src: "/assets/slot-music.png", alt: "nota musical" }
 ];
 
-export default function Paso5({ diaActual, onWrite }) {
+export default function Paso5({ diaActual, tracksDisponibles, onWrite }) {
   const [spinning, setSpinning] = useState(false);
   const [mostrarCancion, setMostrarCancion] = useState(false);
 
@@ -35,16 +34,24 @@ export default function Paso5({ diaActual, onWrite }) {
         if (i === durations.length - 1) {
           setSpinning(false);
 
-          /* ⭐ Canción del día basada en el día actual */
-          const index = Math.max(0, Math.min(diaActual - 1, TRACKS.length - 1));
-          const siguiente = TRACKS[index];
+          /* ⭐ Obtener lista dinámica (TRACKS o TRACKS2) */
+          const lista = tracksDisponibles || [];
+
+          /* ⭐ Calcular índice según la era (Día 1..180 usa offset 1 | Día 181+ usa offset 181) */
+          const offset = diaActual > 180 ? 181 : 1;
+          const indexCalculado = Math.max(0, diaActual - offset);
+          const indexFinal = Math.min(indexCalculado, lista.length - 1);
+          
+          const siguiente = lista[indexFinal] || lista[0];
 
           /* ⭐ Guardar progreso diario */
           localStorage.setItem("ultimaCancionDia", diaActual);
 
           setTimeout(() => {
             setMostrarCancion(true);
-            onWrite(siguiente);
+            if (onWrite) {
+              onWrite(siguiente); // 🚀 Pasa con éxito al paso 5.5
+            }
           }, 600);
         }
       }, d);
