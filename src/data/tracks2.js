@@ -896,4 +896,46 @@ export const TRACKS2 = [
   link: "https://open.spotify.com/intl-es/track/2OmqoJl13usVC4LpvqYTM4?si=0f23b40417bb4066",
   vibe: "soft"
 },
+{
+  nombre: "butterflies.",
+  artista: "Brent Faiyaz",
+  portada: "https://i.scdn.co/image/ab67616d0000b273d8acadd7be5455ea09c06cf9",
+  link: "https://open.spotify.com/intl-es/track/4jyyma8YdFC4S4llusSFRu?si=a443a4caa2334607",
+  vibe: "soft"
+},
+{
+  nombre: "DUDUDUDU",
+  artista: "Paul Partohap",
+  portada: "https://i.scdn.co/image/ab67616d0000b27379831df48c462046b6f76bc4",
+  link: "https://open.spotify.com/intl-es/track/78UxLEnXHjMu2ibmOin3IA?si=d4499acc649a432a",
+  vibe: "soft"
+},
+{
+  nombre: "IDK",
+  artista: "Ali Gatie",
+  portada: "https://i.scdn.co/image/ab67616d0000aa549a6c1eee2f9fa43163eb99dd",
+  link: "https://open.spotify.com/intl-es/track/0pJ3IQeSBuX85bikKFnTnH?si=1999669011dd4cfa",
+  vibe: "soft"
+},
+{
+  nombre: "Christmas Love",
+  artista: "Justin Bieber",
+  portada: "https://i.scdn.co/image/ab67616d0000b273af0aff7f601df9ed6d2d531d",
+  link: "https://open.spotify.com/intl-es/track/3RH9idbxUAMcUldet2ormp?si=ae1c10caad0d4e81",
+  vibe: "soft"
+},
+{
+  nombre: "xmas never felt like",
+  artista: "Hayes Mint",
+  portada: "https://i.scdn.co/image/ab67616d0000b273b8cb562016fff3769a4753a7",
+  link: "https://open.spotify.com/intl-es/track/5C7jZPlguH72IbbD0e2kEl?si=99755f64245f4e55",
+  vibe: "soft"
+},
+{
+  nombre: "RUSH",
+  artista: "TWICE",
+  portada: "https://i.scdn.co/image/ab67616d0000b27353ca1637aec5d54473a0ecc1",
+  link: "https://open.spotify.com/intl-es/track/6KsFEhne9IcXaSXztXOjwV?si=7d166fc5b1754567",
+  vibe: "soft"
+},
 ]
