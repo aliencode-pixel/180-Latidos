@@ -1,0 +1,300 @@
+.ny-overlay {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  z-index: 90;
+  background: radial-gradient(circle at top, #281424 0%, #050507 68%);
+  color: #f6ece8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(16px, env(safe-area-inset-top)) clamp(14px, 4vw, 24px)
+    max(20px, env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ny-topbar {
+  width: 100%;
+  max-width: min(430px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246, 236, 232, 0.58);
+}
+
+.ny-skip {
+  background: transparent;
+  border: none;
+  color: rgba(246, 236, 232, 0.75);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.ny-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(10px, 2.2dvh, 18px);
+  width: 100%;
+  max-width: min(430px, 100%);
+  margin: 0 auto;
+}
+
+.ny-texto-arriba {
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(246, 236, 232, 0.88);
+  max-width: 330px;
+}
+
+.ny-texto-abajo {
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.45;
+  color: rgba(255, 214, 186, 0.78);
+  max-width: 330px;
+}
+
+.ny-hibrido-box {
+  position: relative;
+  width: min(350px, 100%);
+  aspect-ratio: 35 / 38;
+  max-height: min(390px, 52dvh);
+  border-radius: clamp(20px, 5vw, 26px);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #3d2238 0%, #160a14 78%);
+  border: 1px solid rgba(255, 190, 152, 0.28);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+.ny-pooh-back,
+.ny-pooh-arms {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ny-pooh-back {
+  z-index: 1;
+  transform: translateY(18%) scale(1.04);
+}
+
+.ny-ramo-ascii {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(6.2px, 1.9vw, 8.6px);
+  line-height: 1.06;
+  white-space: pre;
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(255, 190, 152, 0.22);
+}
+
+.ny-ascii-row {
+  height: 1.06em;
+}
+
+.ny-pooh-arms {
+  z-index: 3;
+  transform: translateY(18%) scale(1.04);
+}
+
+.ny-tag-btn {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 186, 0.85);
+  background: rgba(25, 11, 22, 0.82);
+  backdrop-filter: blur(6px);
+  color: #ffd6ba;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: nyLatido 1.8s ease-in-out infinite;
+}
+
+.ny-nota-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(10, 5, 12, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.ny-nota-card {
+  width: 100%;
+  max-width: 240px;
+  padding: 22px 18px;
+  border-radius: 20px;
+  background: #231129;
+  border: 1px solid rgba(255, 190, 152, 0.5);
+  text-align: center;
+}
+
+.ny-nota-texto {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  color: #ffd6ba;
+  margin: 0 0 14px;
+}
+
+.ny-nota-cerrar {
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #ffbe98;
+  color: #1c0b1e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ny-hilo-svg {
+  width: 100%;
+  max-width: 350px;
+  height: 120px;
+  overflow: visible;
+}
+
+.ny-mano {
+  fill: rgba(255, 255, 255, 0.14);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.5;
+}
+
+.ny-hilo-rojo {
+  fill: none;
+  stroke: #ff3b5c;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(255, 59, 92, 0.7));
+}
+
+.ny-realidad {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 6vw, 28px);
+  line-height: 1.32;
+  font-weight: 400;
+  color: #ffffff;
+  max-width: 340px;
+}
+
+.ny-carta {
+  width: 100%;
+  max-height: min(54dvh, 420px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: left;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ny-carta-titulo {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffb4a2;
+  margin-bottom: 12px;
+}
+
+.ny-carta p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(246, 236, 232, 0.92);
+  margin-bottom: 12px;
+}
+
+.ny-footer {
+  width: 100%;
+  max-width: min(430px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ny-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.ny-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ny-dot.is-active {
+  width: 24px;
+  background: #ff3b5c;
+}
+
+.ny-btn {
+  width: 100%;
+  max-width: 320px;
+  padding: 13px 18px;
+  border-radius: 16px;
+  border: none;
+  background: #ffffff;
+  color: #050507;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ny-fade {
+  animation: nyFadeIn 0.6s ease both;
+}
+
+@keyframes nyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nyLatido {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.06);
+  }
+}

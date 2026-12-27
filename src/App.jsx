@@ -19,6 +19,8 @@ import FallingHearts from "./components/FallingHearts";
 
 // ⭐ COMPONENTE DE CUMPLEAÑOS
 import BirthdaySurprise from "./components/BirthdaySurprise";
+// 🎆 COMPONENTE DE AÑO NUEVO (1 DE ENERO)
+import NewYearSurprise from "./components/NewYearSurprise";
 import { TRACKS } from "./data/tracks";
 import { TRACKS2 } from "./data/tracks2";
 
@@ -42,7 +44,10 @@ import FeatureTourVol2 from "./components/FeatureTourVol2";
 ============================================================ */
 const TOTAL_PIEZAS = 7;
 // 🔑 Arreglo vacío = Todas las piezas del puzzle están bloqueadas con candado
-const PIEZAS_DESBLOQUEADAS = []; 
+const PIEZAS_DESBLOQUEADAS = [];
+
+// 🧪 Pon en true solo para probar el especial de Año Nuevo hoy; vuelve a false antes de publicar
+const MODO_PRUEBA_ANONUEVO = true;
 
 /* ============================================================
     CSS
@@ -85,6 +90,8 @@ export default function App() {
 
   const [mostrarCumple, setMostrarCumple] = useState(false);
   const [cumpleFinalizado, setCumpleFinalizado] = useState(false);
+  const [mostrarAnoNuevo, setMostrarAnoNuevo] = useState(false);
+  const [anoNuevoFinalizado, setAnoNuevoFinalizado] = useState(false);
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [mostrarMural, setMostrarMural] = useState(false);
   const [mostrarBienvenidaOriginal, setMostrarBienvenidaOriginal] = useState(false);
@@ -136,6 +143,21 @@ export default function App() {
     const timer = setInterval(chequearCumple, 60000);
     return () => clearInterval(timer);
   }, [cumpleFinalizado]);
+
+  useEffect(() => {
+    const chequearAnoNuevo = () => {
+      const hoy = new Date();
+      const esPrimeroEnero = hoy.getMonth() === 0 && hoy.getDate() === 1;
+      const yaVioAnoNuevo = localStorage.getItem("anoNuevo2027Visto") === "true";
+
+      if (MODO_PRUEBA_ANONUEVO || (esPrimeroEnero && !yaVioAnoNuevo && !anoNuevoFinalizado)) {
+        setMostrarAnoNuevo(true);
+      }
+    };
+    chequearAnoNuevo();
+    const timer = setInterval(chequearAnoNuevo, 60000);
+    return () => clearInterval(timer);
+  }, [anoNuevoFinalizado]);
 
   useEffect(() => {
     const diaCalculado = calcularDiaActual();
@@ -211,6 +233,8 @@ export default function App() {
     setMostrarMural(false);
     if (item.tipo === "cumpleanos") {
       setMostrarCumple(true);
+    } else if (item.tipo === "anonuevo") {
+      setMostrarAnoNuevo(true);
     } else if (item.tipo === "bienvenida") {
       setMostrarBienvenidaOriginal(true);
     }
@@ -234,6 +258,20 @@ export default function App() {
           setCumpleFinalizado(true);
           localStorage.setItem("cumple2026Visto", "true");
           localStorage.setItem("ultimaCancionDia", diaActual);
+        }}
+      />
+    );
+  }
+
+  if (mostrarAnoNuevo) {
+    return (
+      <NewYearSurprise
+        onFinish={() => {
+          localStorage.setItem("anoNuevo2027Visto", "true");
+          setAnoNuevoFinalizado(true);
+          setMostrarAnoNuevo(false);
+          setPantallaDia(null);
+          setPaso(5);
         }}
       />
     );
@@ -273,6 +311,12 @@ export default function App() {
       titulo: "Especial de Cumpleaños",
       desbloqueada: true,
       icono: "cake"
+    },
+    {
+      tipo: "anonuevo",
+      titulo: "Especial 1 de Enero",
+      desbloqueada: true,
+      icono: "auto_awesome"
     },
     ...Array.from({ length: TOTAL_PIEZAS }).map((_, i) => {
       const numPieza = i + 1;
@@ -472,28 +516,31 @@ export default function App() {
                   }}
                 />
               )}
-          {/* PASO 5: RULETA */}
-{paso === 5 && (
-  <Paso5
-    diaActual={diaActual}
-    tracksDisponibles={listaTracksActiva} // 👈 CAMBIO AQUÍ: Usamos la lista dinámica (Vol 1 o Vol 2)
-    onWrite={(cancionEncontrada) => {
-      setCancionSeleccionada(cancionEncontrada);
-      localStorage.setItem("ultimaCancionDia", diaActual);
-      localStorage.setItem("cancionSeleccionadaObjeto", JSON.stringify(cancionEncontrada));
-      setPaso(5.5);
-    }}
-    onVolver={() => setPantallaDia("inicio-dia")}
-  />
-)}
+              {/* PASO 5: RULETA */}
+              {paso === 5 && (
+                <Paso5
+                  diaActual={diaActual}
+                  tracksDisponibles={listaTracksActiva}
+                  onWrite={(cancionEncontrada) => {
+                    setCancionSeleccionada(cancionEncontrada);
+                    localStorage.setItem("ultimaCancionDia", diaActual);
+                    localStorage.setItem(
+                      "cancionSeleccionadaObjeto",
+                      JSON.stringify(cancionEncontrada)
+                    );
+                    setPaso(5.5);
+                  }}
+                  onVolver={() => setPantallaDia("inicio-dia")}
+                />
+              )}
 
-{/* PASO 5.5: MOSTRAR CANCIÓN */}
-{paso === 5.5 && (
-  <Paso5_5
-    cancion={cancionSeleccionada} // 👈 Debe llamarse 'cancion' (coincide con Paso5_5.jsx)
-    onContinuar={() => setPaso(6)}  // 👈 Debe llamarse 'onContinuar' (coincide con Paso5_5.jsx)
-  />
-)}
+              {/* PASO 5.5: MOSTRAR CANCIÓN */}
+              {paso === 5.5 && (
+                <Paso5_5
+                  cancion={cancionSeleccionada}
+                  onContinuar={() => setPaso(6)}
+                />
+              )}
               {paso === 6 && (
                 <Paso6
                   cancion={cancionSeleccionada}
